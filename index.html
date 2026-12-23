@@ -5722,9 +5722,9 @@ input,select,textarea{max-width:100%;min-width:0}
    Series split over two uneven lines with Recommended alone on a
    third, and Syllabus over three. On phones every filter/chip row
    is now ONE line: smaller chips, sideways scroll, no wrap. The
-   series sort stays pinned at the right end of its row, always
-   visible while the exam chips scroll under it. Desktop/tablet
-   keep their wrapped rows untouched. */
+   series sort (Recommended) is a normal last item in that scroll
+   row, after the last exam chip, so it never overlaps a chip.
+   Desktop/tablet keep their wrapped rows untouched. */
 @media(max-width:767px){
   #mobileView .filter-row,#mobileView .syl-chips,#mobileView .upd-filters,
   #mobileView .mt-filters,#mobileView .course-chips,#mobileView .study-chips,
@@ -5764,12 +5764,12 @@ input,select,textarea{max-width:100%;min-width:0}
   /* sort lives in the same row, same height as the chips */
   #mobileView .filter-row .sort-sel{flex:0 0 auto;margin-left:0;min-height:36px;
     padding:7px 8px 7px 11px;font-size:12px}
-  /* Test Series: sort pinned right, chips scroll beneath it. The row
-     stops at the content edge on the right so the pinned sort aligns
-     with the search box and cards instead of touching the screen. */
-  #scr-testseries .filter-row{margin-right:0;padding-right:0}
-  #scr-testseries .filter-row .sort-sel{position:sticky;right:0;z-index:2;
-    box-shadow:-10px 0 12px -4px rgba(11,40,86,.28)}
+  /* Test Series: Recommended sort is a normal last item in the scroll
+     row (no sticky pin, nothing overlaps the exam chips). End margin
+     keeps it clear of the screen edge when scrolled fully across. */
+  #scr-testseries .filter-row{padding-inline-end:0}
+  #scr-testseries .filter-row .sort-sel{position:static;box-shadow:none;
+    margin-inline-end:16px}
   /* Tests toolbar: Filters + Free only + sort all on the one line */
   #mobileView .tests-toolbar .sort-sel{flex:1 1 118px;min-width:118px}
   /* My Tests / Updates toolbars: search + sort/button, one line */
@@ -6785,19 +6785,17 @@ function showMobile(screen){
 var GUARDED=["dashboard","mytests","profile"];
 /* Mobile filter rows are one sideways-scrolling line. If the selected
    chip sits off-screen (e.g. Supervisor on Test Series/Syllabus),
-   slide its row just enough to show it, clear of the pinned sort.
-   Rows whose selected chip is already visible never move. */
+   slide its row just enough to show it. Rows whose selected chip is
+   already visible never move. */
 function alignFilterRows(){
   if(window.innerWidth>767)return;
   var rows=document.querySelectorAll("#mobileView .filter-row,#mobileView .syl-chips,#mobileView .upd-filters,#mobileView .mt-filters,#mobileView .course-chips,#mobileView .study-chips,#mobileView .exam-filters,#mobileView .toc-chips");
   Array.prototype.forEach.call(rows,function(row){
     if(!row.clientWidth)return;
     var sel=row.querySelector(".sel");if(!sel)return;
-    var sort=row.querySelector(".sort-sel");
-    var reserve=(sort&&window.getComputedStyle(sort).position==="sticky")?sort.offsetWidth+10:0;
     var rr=row.getBoundingClientRect(),sr=sel.getBoundingClientRect();
-    if(sr.left>=rr.left+6&&sr.right<=rr.right-reserve-6)return;
-    var viewW=Math.max(80,rr.width-reserve);
+    if(sr.left>=rr.left+6&&sr.right<=rr.right-6)return;
+    var viewW=Math.max(80,rr.width);
     var delta=(sr.left-rr.left)-Math.max(12,(viewW-sr.width)/2);
     var sign=document.documentElement.dir==="rtl"?-1:1;
     row.scrollBy({left:sign*delta,behavior:"auto"});
