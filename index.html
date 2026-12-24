@@ -5871,6 +5871,45 @@ input,select,textarea{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){
   #scr-home .car-dot::after,#w-home .car-dot::after{transition:none}
 }
+
+/* ===== Study header: same compact size as Courses (24 Dec) =====
+   Courses got two tightening passes (padding 24/32/20, 29px title,
+   38px chips, side card 342px) that Study never got, and its side
+   panel stacked badge + text + stat boxes + two full-width buttons
+   + footnote, so the Study header ran far taller than Courses.
+   Same numbers as Courses now, and the panel is compact: tighter
+   padding, smaller stat cells, both buttons on one row. The same
+   classes serve the Flashcards / Revise heroes, so they match too.
+   Mobile already shared the decluttered header (18px padding, 24px
+   title, pills hidden, side panel hidden) and is untouched. */
+.study-pills{flex-wrap:nowrap}
+.study-pill,.study-live-pill{white-space:nowrap}
+.study-page.is-web .study-hero{padding:24px 32px 20px}
+.study-page.is-web .study-hero-in{grid-template-columns:minmax(0,1fr) 342px}
+.study-hero h3{font-size:25px;margin:11px 0 6px}
+.study-page.is-web .study-hero h3{font-size:29px}
+.study-hero h3,.study-hero .study-sub{max-width:none}
+.study-search{margin-top:15px}
+.study-chips{flex-wrap:nowrap;margin-top:12px}
+.study-chip{padding:8px 14px;min-height:38px;font-size:13px;white-space:nowrap}
+.study-count{margin-top:11px}
+.study-page.is-web .study-hero-card{padding:14px 16px}
+.study-hero-card h4{font-size:16px;margin:7px 0 3px}
+.study-hero-card p{font-size:12.5px;line-height:1.45}
+.study-hero-card .study-stat3{gap:8px;margin-top:10px}
+.study-hero-card .study-stat3 .cell{padding:7px 4px;border-radius:11px}
+.study-hero-card .study-stat3 b{font-size:17px}
+.study-hero-card .study-stat3 span{font-size:9.5px}
+.study-page.is-web .study-hero-card .row{flex-wrap:nowrap;align-items:stretch;gap:8px;margin-top:10px;padding-top:0}
+.study-hero-card .row .btn-sm{flex:1 1 0;min-width:0;min-height:40px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:9px 6px!important;font-size:12px;line-height:1.25}
+.study-hero-card .row+p{margin-top:8px!important;font-size:11.5px!important}
+html[lang="ur"] .study-page.is-web .study-hero-card .row{flex-wrap:wrap}
+@media(max-width:1024px){
+  .study-page.is-web .study-hero-in{grid-template-columns:minmax(0,1fr)}
+  .study-page.is-web .study-hero-card{display:none}
+}
 </style>
 </head>
 <body><script>try{if(localStorage.getItem("jkexam-member")==="1")document.body.classList.add("member-on")}catch(e){}</script>
