@@ -5785,6 +5785,42 @@ input,select,textarea{max-width:100%;min-width:0}
   .notif-filters::-webkit-scrollbar{display:none}
   .notif-filter{flex:0 0 auto;white-space:nowrap}
 }
+
+/* ===== Mobile header stat boxes: equal, full width (24 Dec) =====
+   Exam updates ("3 open now / 2 due / 29 Dec") and My Tests used the
+   plain .pg-band, which never got the full-width stat row that
+   Tests / Syllabus / All Exams / pg-compact headers had: the boxes
+   sized to their content, sat against the title edge on the left
+   and left a bigger empty gap on the right. One rule for every
+   header band now: the stat row takes the full inner width of the
+   header (so its left edge lines up with the title and its right
+   edge with the header padding), one line, equal-width boxes,
+   equal gaps. Desktop/tablet keep the right-hand stat cluster. */
+@media(max-width:767px){
+  .pg-band .band-stats{flex:1 1 100%;width:100%;flex-wrap:nowrap;gap:8px}
+  .pg-band .band-stats>span{flex:1 1 0;min-width:0;padding:7px 4px;
+    font-size:11px;text-align:center;overflow-wrap:break-word}
+  .pg-band .band-stats b{font-size:15px;overflow-wrap:break-word}
+  /* the other header stat rows (home selector, dashboard countdown
+     and performance, study revise, flashcards, subject banner, info
+     pages) share the same equal-fill treatment: shrinkable equal
+     tracks, never sized by their longest label */
+  .sel-stats,.dash-count-stats,.dash-perf-stats,.study-revise-stats,
+  .fc-stats,.stat3,.study-stat3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .info-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sel-stats>*,.dash-count-stats>*,.dash-perf-stats>*,
+  .study-revise-stats>*,.fc-stats>*,.stat3>*,.study-stat3>*,
+  .info-stats>*{min-width:0}
+  .subj-stats .cell{flex:1 1 0}
+  .dash-revise .due>div{flex:1 1 0;min-width:0}
+}
+@media(max-width:360px){
+  /* four boxes at 320px: slightly smaller type and gaps so long
+     labels ("attempted", "flashcard") stay inside their box */
+  .pg-band .band-stats{gap:6px}
+  .pg-band .band-stats>span{padding:7px 2px;font-size:10.5px}
+  .pg-band .band-stats b{font-size:14px}
+}
 </style>
 </head>
 <body><script>try{if(localStorage.getItem("jkexam-member")==="1")document.body.classList.add("member-on")}catch(e){}</script>
